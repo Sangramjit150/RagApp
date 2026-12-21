@@ -1,7 +1,7 @@
 import axios from "axios";
 const api = axios.create({
   baseURL:  import.meta.env.VITE_API_BASE_URL,
-  timeout: 20000,
+  timeout: 60000,
 });
 export function setupApi(store) {
   api.interceptors.request.use((config) => {
