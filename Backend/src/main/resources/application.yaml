@@ -43,7 +43,7 @@ server:
 
 app:
   cors:
-    allowed-origins: https://ragapp-frontend.onrender.com
+    allowed-origins: -https://ragapp-frontend.onrender.com
     
 
   storage:
