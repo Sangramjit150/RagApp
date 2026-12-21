@@ -68,17 +68,17 @@ export const fetchCurrentUser = createAsyncThunk(
   },
 );
 
-// export const changePassword = createAsyncThunk(
-//   "api/auth/changePassword",
-//   async (body, { signal, rejectWithValue }) => {
-//     try {
-//       await api.post("/auth/change-password", body, { signal });
-//       return null;
-//     } catch (error) {
-//       const failure = errorPayload(error);
-//       if (failure.data?.error?.code === "INVALID_CREDENTIALS") failure.message = "Your current password is incorrect.";
-//       return rejectWithValue(failure);
-//     }
+ export const changePassword = createAsyncThunk(
+   "api/auth/changePassword",
+   async (body, { signal, rejectWithValue }) => {
+     try {
+       await api.post("/auth/change-password", body, { signal });
+       return null;
+     } catch (error) {
+       const failure = errorPayload(error);
+       if (failure.data?.error?.code === "INVALID_CREDENTIALS") failure.message = "Your current password is incorrect.";
+       return rejectWithValue(failure);
+     }
 //   },
 // );
 
