@@ -5,7 +5,7 @@ export const registerUser = createAsyncThunk(
   "auth/registerUser",
   async (body, { signal, rejectWithValue }) => {
     try {
-      const { data } = await api.post("/auth/register", body, { signal });
+      const { data } = await api.post("api/auth/register", body, { signal });
       if (!signal.aborted && data.data?.accessToken) {
         try {
           localStorage.setItem("accessToken", data.data.accessToken);
@@ -23,7 +23,7 @@ export const loginUser = createAsyncThunk(
   "auth/loginUser",
   async (body, { signal, rejectWithValue }) => {
     try {
-      const { data } = await api.post("/auth/login", body, { signal });
+      const { data } = await api.post("api/auth/login", body, { signal });
       if (!signal.aborted && data.data?.accessToken) {
         try {
           localStorage.setItem("accessToken", data.data.accessToken);
@@ -43,7 +43,7 @@ export const fetchCurrentUser = createAsyncThunk(
     let lastFailure;
     let sessionRejected = false;
     // Support the inspected backend and the existing deployed user endpoint.
-    for (const endpoint of ["/auth/me", "/users/me"]) {
+    for (const endpoint of ["api/auth/me", "/users/me"]) {
       try {
         const { data } = await api.get(endpoint, { signal, deferSessionExpiry: true });
         const profile = data.data;
@@ -68,16 +68,17 @@ export const fetchCurrentUser = createAsyncThunk(
   },
 );
 
-export const changePassword = createAsyncThunk(
-  "auth/changePassword",
-  async (body, { signal, rejectWithValue }) => {
-    try {
-      await api.post("/auth/change-password", body, { signal });
-      return null;
-    } catch (error) {
-      const failure = errorPayload(error);
-      if (failure.data?.error?.code === "INVALID_CREDENTIALS") failure.message = "Your current password is incorrect.";
-      return rejectWithValue(failure);
-    }
-  },
-);
+// export const changePassword = createAsyncThunk(
+//   "api/auth/changePassword",
+//   async (body, { signal, rejectWithValue }) => {
+//     try {
+//       await api.post("/auth/change-password", body, { signal });
+//       return null;
+//     } catch (error) {
+//       const failure = errorPayload(error);
+//       if (failure.data?.error?.code === "INVALID_CREDENTIALS") failure.message = "Your current password is incorrect.";
+//       return rejectWithValue(failure);
+//     }
+//   },
+// );
+

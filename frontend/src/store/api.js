@@ -1,12 +1,12 @@
 import axios from "axios";
 const api = axios.create({
-  baseURL:  "http://localhost:5000/api/v1",
+  baseURL:  "import.meta.env.VITE_API_BASE_URL",
   timeout: 20000,
 });
 export function setupApi(store) {
   api.interceptors.request.use((config) => {
     const token = store.getState().auth.accessToken;
-    if (token && !["/auth/login", "/auth/register"].includes(config.url))
+    if (token && !["/api/auth/login", "/api/auth/register"].includes(config.url))
       config.headers.Authorization = `Bearer ${token}`;
     return config;
   });
@@ -16,8 +16,7 @@ export function setupApi(store) {
       const token = store.getState().auth.accessToken;
       if (
         error.response?.status === 401 &&
-        !error.config?.deferSessionExpiry &&
-        !(error.config?.url === "/auth/change-password" && error.response?.data?.error?.code === "INVALID_CREDENTIALS") &&
+        !error.config?.deferSessionExpiry  &&
         token &&
         error.config?.headers?.get("Authorization") === `Bearer ${token}`
       )
