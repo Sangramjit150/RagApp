@@ -79,6 +79,6 @@ export const fetchCurrentUser = createAsyncThunk(
        if (failure.data?.error?.code === "INVALID_CREDENTIALS") failure.message = "Your current password is incorrect.";
        return rejectWithValue(failure);
      }
-//   },
-// );
+  },
+ );
 
