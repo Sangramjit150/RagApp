@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: ragApplication
+    environment:
+      POSTGRES_DB: ragApp
+      POSTGRES_USER: ragUser
+      POSTGRES_PASSWORD: User@123
+    ports:
+      - "5442:5432"             #HOST_PORT : CONTAINER_PORT
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_ready -U ragUser"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+
+volumes:
+  postgres_data:

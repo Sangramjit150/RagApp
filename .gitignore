@@ -1,0 +1,33 @@
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Backend - Java / Maven
+Backend/target/
+Backend/.idea/
+Backend/*.iml
+Backend/.classpath
+Backend/.project
+Backend/.settings/
+
+# IDE
+.idea/
+.vscode/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+application-local.yaml
+application-local.yml
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

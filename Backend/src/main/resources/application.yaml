@@ -1,0 +1,86 @@
+spring:
+  application:
+    name: RagApp
+
+  ai:
+    openai:
+      base-url: https://openrouter.ai/api/v1
+      api-key: ${OPENROUTER_API_KEY}
+
+      chat:
+        options:
+          model: openrouter/free
+          temperature: 0.1
+
+      embedding:
+        base-url: https://openrouter.ai/api/v1
+        api-key: ${OPENROUTER_API_KEY}
+        options:
+          model: openai/text-embedding-3-small
+          dimensions: 1536
+
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        dimensions: 1536
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+        # PgVector
+  threads:
+    virtual:
+      enabled: true
+
+  datasource:
+    url: jdbc:postgresql://localhost:5442/ragApp
+    username: ragUser
+    password: User@123
+  jpa:
+    hibernate:
+      ddl-auto: update
+      show-sql: true
+server:
+  port: 8085
+
+app:
+  cors:
+    allowed-origins: http://localhost:5173
+
+  storage:
+    endpoint: https://s3.us-east-005.backblazeb2.com
+    region: us-east-005
+    bucket: RagApplication
+    key-prefix: RagApp
+    key-id: 00574d4a68d7f520000000001
+    application-key: K005c7nL1wraXBxGuTkbZ557Lj2FrB8
+    path-style-access: true
+
+  jwt:
+    secret: c2hoLXBsZWFzZS1yZXBsYWNlLXRoaXMtd2l0aC1hLXJlYWwtNjQtYnl0ZS1zZWNyZXQtaW4tcHJvZHVjdGlvbi1lbnZzIQ==
+    access-ttl: 60m
+
+  limits:
+    max-file-bytes: 26214400 #25MB
+    workspace-bytes: 524288000 #500MB
+    max-pdf-pages: 800
+
+  embedding:
+    batch-size: 64
+
+  retrieval:
+    default-top-k: 5
+    max-top-k: 20
+    similarity-threshold: 0.0
+
+  chat:
+    # sized for gpt-4o-mini; its tokenizer is O200K_BASE. Changing the model
+    # means revisiting both numbers and the en  coding together.
+    context-window: 128000
+    max-output-tokens: 1500
+    system-prompt-reserve: 400
+    history-budget: 4000
+    # 0 disables the evidence floor. Raise it once you have measured real
+    # scores — too high and every question answers "I don't know".
+    min-evidence-score: 0.04
+    encoding: O200K_BASE
+
+
